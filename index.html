@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Project</title>
+    <style>
+        body { font-family: Arial; padding: 40px; text-align: center; }
+        button { padding: 15px 30px; background: blue; color: white; border: none; cursor: pointer; }
+        .box { border: 2px solid blue; padding: 20px; margin: 20px auto; width: 400px; }
+    </style>
+</head>
+<body>
+    <h1>API Project</h1>
+    <button onclick="getUser()">Get Random User</button>
+    
+    <div id="result"></div>
+
+    <script>
+        async function getUser() {
+            const res = await fetch('/api/user');
+            const data = await res.json();
+            
+            document.getElementById('result').innerHTML = `
+                <div class="box">
+                    <h2>${data.name}</h2>
+                    <p><strong>Age:</strong> ${data.age}</p>
+                    <p><strong>City:</strong> ${data.city}</p>
+                    <p><strong>Country:</strong> ${data.country}</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
